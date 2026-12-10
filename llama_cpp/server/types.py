@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import List, Optional, Union, Dict
+from typing import List, Optional, Union, Dict, Any
 from typing_extensions import TypedDict, Literal
 
 from pydantic import BaseModel, Field
@@ -162,6 +162,8 @@ class CreateCompletionRequest(BaseModel):
             ]
         }
     }
+
+    chat_template_kwargs: Optional[Dict[str, Any]] = None
 
 
 class CreateEmbeddingRequest(BaseModel):

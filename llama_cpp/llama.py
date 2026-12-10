@@ -2032,6 +2032,7 @@ class Llama:
         logit_bias: Optional[Dict[int, float]] = None,
         logprobs: Optional[bool] = None,
         top_logprobs: Optional[int] = None,
+        chat_template_kwargs: Optional[Dict[str, Any]] = None,
     ) -> Union[
         CreateChatCompletionResponse, Iterator[CreateChatCompletionStreamResponse]
     ]:
@@ -2073,7 +2074,8 @@ class Llama:
             or self._chat_handlers.get(self.chat_format)
             or llama_chat_format.get_chat_completion_handler(self.chat_format)
         )
-        return handler(
+
+        handler_kwargs: Dict[str, Any] = dict(
             llama=self,
             messages=messages,
             functions=functions,
@@ -2104,6 +2106,12 @@ class Llama:
             grammar=grammar,
             logit_bias=logit_bias,
         )
+
+        if chat_template_kwargs:
+            for k, v in chat_template_kwargs.items():
+                handler_kwargs[k] = v
+
+        return handler(**handler_kwargs)
 
     def create_chat_completion_openai_v1(
         self,
